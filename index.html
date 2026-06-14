@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adharsh KV — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cyan: #00c8e0;
+    --cyan-dim: rgba(0,200,224,0.12);
+    --cyan-border: rgba(0,200,224,0.25);
+    --dark: #0b162d;
+    --card: #0e1c35;
+    --card2: #0b1628;
+    --text: #dce8f5;
+    --muted: #6d8aad;
+    --light: #a8c0d6;
+    --border: rgba(255,255,255,0.07);
+    --nav-h: 64px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: rgba(8,15,30,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    z-index: 1000;
+  }
+
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-links { display: flex; gap: 8px; }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.2s;
+    letter-spacing: 0.2px;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--cyan);
+    background: var(--cyan-dim);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--cyan);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0; right: 0;
+    background: rgba(8,15,30,0.97);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px;
+    z-index: 999;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 16px;
+    border-radius: 10px;
+    transition: all 0.2s;
+  }
+
+  .mobile-menu a:hover, .mobile-menu a.active {
+    color: var(--cyan);
+    background: var(--cyan-dim);
+  }
+
+  section { padding: 100px 40px 60px; max-width: 1200px; margin: 0 auto; }
+  section:first-of-type { padding-top: calc(var(--nav-h) + 60px); }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 40px;
+    line-height: 1.2;
+  }
+
+  .section-title span { color: var(--cyan); }
+
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--nav-h);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cyan-dim);
+    border: 1px solid var(--cyan-border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--cyan);
+    margin-bottom: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-greeting { font-size: 16px; font-weight: 400; color: var(--muted); margin-bottom: 8px; }
+
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 14px;
+    letter-spacing: -1px;
+  }
+
+  .hero-role { font-size: 20px; font-weight: 500; color: var(--muted); margin-bottom: 20px; min-height: 30px; }
+  .hero-role .typed { color: var(--cyan); }
+  .cursor { animation: blink 1s infinite; color: var(--cyan); }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .hero-desc { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 32px; max-width: 520px; }
+
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--cyan); color: #080f1e;
+    padding: 12px 26px; border-radius: 30px;
+    font-weight: 700; font-size: 14px; text-decoration: none;
+    transition: all 0.2s; letter-spacing: 0.2px;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--cyan);
+    padding: 12px 26px; border-radius: 30px;
+    font-weight: 600; font-size: 14px; text-decoration: none;
+    border: 1.5px solid var(--cyan-border); transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--cyan-dim); transform: translateY(-1px); }
+
+  .hero-socials { display: flex; gap: 12px; }
+
+  .social-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1.5px solid var(--cyan-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cyan); text-decoration: none; transition: all 0.2s;
+  }
+  .social-icon:hover { background: var(--cyan-dim); transform: translateY(-2px); border-color: var(--cyan); }
+  .social-icon svg { width: 17px; height: 17px; }
+
+  .hero-photo-wrap { display: flex; justify-content: center; align-items: center; }
+
+  .hero-photo-ring {
+    width: 320px; height: 320px; border-radius: 50%;
+    border: 2px solid var(--cyan); padding: 5px; position: relative;
+  }
+  .hero-photo-ring::before {
+    content: ''; position: absolute; inset: -10px; border-radius: 50%;
+    border: 1px dashed var(--cyan-border); animation: spin 20s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero-photo {
+    width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+    background: var(--card); display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif; font-size: 64px; font-weight: 700; color: var(--cyan);
+  }
+
+  .hero-stats { display: flex; gap: 28px; margin-bottom: 32px; }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--text); }
+  .stat-label { font-size: 12px; color: var(--muted); }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .about-text p { font-size: 15px; color: var(--muted); margin-bottom: 16px; line-height: 1.8; }
+  .about-text p strong { color: var(--text); }
+
+  .info-table { width: 100%; margin-top: 24px; border-collapse: collapse; }
+  .info-table tr { border-bottom: 1px solid var(--border); }
+  .info-table td { padding: 11px 0; font-size: 14px; }
+  .info-table td:first-child { color: var(--muted); width: 110px; }
+  .info-table td:last-child { color: var(--text); font-weight: 500; }
+
+  .about-cards { display: flex; flex-direction: column; gap: 14px; }
+
+  .about-stat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 22px;
+    display: flex; align-items: center; gap: 16px; transition: border-color 0.2s;
+  }
+  .about-stat-card:hover { border-color: var(--cyan-border); }
+
+  .asc-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--cyan-dim); border: 1px solid var(--cyan-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cyan); flex-shrink: 0;
+  }
+  .asc-icon svg { width: 20px; height: 20px; }
+  .asc-num { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--text); }
+  .asc-lbl { font-size: 13px; color: var(--muted); }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px; transition: all 0.2s;
+  }
+  .skill-card:hover { border-color: var(--cyan-border); transform: translateY(-2px); }
+
+  .skill-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+
+  .skill-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--cyan-dim); border: 1px solid var(--cyan-border);
+    display: flex; align-items: center; justify-content: center; color: var(--cyan);
+  }
+  .skill-icon svg { width: 18px; height: 18px; }
+  .skill-card-name { font-size: 13px; font-weight: 600; color: var(--light); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag {
+    background: rgba(0,200,224,0.07); color: var(--cyan);
+    border: 1px solid var(--cyan-border); padding: 4px 12px;
+    border-radius: 20px; font-size: 12px; font-weight: 500;
+  }
+
+  .skill-bars { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
+  .bar-item { margin-bottom: 4px; }
+  .bar-head { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .bar-name { font-size: 13px; color: var(--light); font-weight: 500; }
+  .bar-pct { font-size: 13px; color: var(--cyan); font-weight: 600; }
+  .bar-track { height: 5px; background: var(--border); border-radius: 10px; overflow: hidden; }
+  .bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--cyan), #0084a8);
+    border-radius: 10px; width: 0%; transition: width 1.2s ease;
+  }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+  .proj-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px;
+    display: flex; flex-direction: column; transition: all 0.2s;
+  }
+  .proj-card:hover { border-color: var(--cyan-border); transform: translateY(-3px); }
+
+  .proj-num { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; color: var(--cyan); letter-spacing: 2px; margin-bottom: 12px; opacity: 0.7; }
+  .proj-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 10px; line-height: 1.3; }
+  .proj-desc { font-size: 13px; color: var(--muted); line-height: 1.7; flex: 1; margin-bottom: 16px; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .proj-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--cyan); text-decoration: none; letter-spacing: 0.3px; transition: gap 0.2s; }
+  .proj-link:hover { gap: 10px; }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .contact-intro h3 { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.3; }
+  .contact-intro p { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 28px; }
+
+  .contact-rows { display: flex; flex-direction: column; gap: 12px; }
+
+  .contact-row {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 18px;
+    display: flex; align-items: center; gap: 14px;
+    transition: border-color 0.2s; text-decoration: none;
+  }
+  .contact-row:hover { border-color: var(--cyan-border); }
+
+  .cr-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--cyan-dim); border: 1px solid var(--cyan-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cyan); flex-shrink: 0;
+  }
+  .cr-icon svg { width: 18px; height: 18px; }
+  .cr-label { font-size: 11px; color: var(--muted); display: block; }
+  .cr-val { font-size: 14px; color: var(--text); font-weight: 500; }
+
+  .contact-social-title { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin: 24px 0 12px; }
+  .contact-socials { display: flex; gap: 10px; }
+
+  footer { text-align: center; padding: 28px 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); margin-top: 20px; }
+  footer span { color: var(--cyan); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    section { padding: 80px 20px 40px; }
+    section:first-of-type { padding-top: calc(var(--nav-h) + 20px); }
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 32px; }
+    .hero-photo-wrap { order: -1; }
+    .hero-photo-ring { width: 200px; height: 200px; }
+    .hero-photo { font-size: 44px; }
+    .hero-desc { max-width: 100%; }
+    .hero-actions { justify-content: center; }
+    .hero-socials { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .section-title { font-size: 26px; }
+    .about-grid { grid-template-columns: 1fr; gap: 28px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .skill-bars { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+    .hero-tag { margin: 0 auto 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+  .reveal{
+  opacity: 0;
+  transform: translateY(80px);
+  transition: all 0.8s ease;
+}
+
+.reveal.visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">AK</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#projects" onclick="closeMenu()">Projects</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag">Available for opportunities</div>
+      <p class="hero-greeting">Hello, It's me</p>
+      <h1 class="hero-name">ADHARSH KV</h1>
+      <p class="hero-role">I'm a <span class="typed" id="typed"></span><span class="cursor">|</span></p>
+      <p class="hero-desc">A BCA Graduate, passionate Data Analyst skilled in Python, SQL, Excel, and Power BI. I transform complex datasets into clear, strategic insights that drive smarter business decisions and measurable growth.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Data Projects</span></div>
+        <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Tools</span></div>
+        <div class="stat"><span class="stat-num">BCA</span><span class="stat-label">Bachelor of Computer Applications Graduate</span></div>
+      </div>
+      <div class="hero-actions">
+        <a href="ADHARSH KV_resume.pdf" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
+        <a href="#contact" class="btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contact Me
+        </a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://linkedin.com/in/adharshkv" class="social-icon" title="LinkedIn" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/adharshkv" class="social-icon" title="GitHub" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a href="https://instagram.com/adharshkv" class="social-icon" title="Instagram" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="mailto:adharshkv@email.com" class="social-icon" title="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-ring">
+        <!-- നിങ്ങളുടെ photo add ചെയ്യാൻ ഈ div മാറ്റി ഇട്ടോ: -->
+        <!-- <img src="photo.jpg" class="hero-photo" alt="Adharsh KV"> -->
+        <img src="my-photo.jpg.jpeg" class="hero-photo" alt="Adharsh KV">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="reveal">
+    <div class="section-label">Who I Am</div>
+    <div class="section-title">About <span>Me</span></div>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm <strong>Adharsh KV</strong>, a passionate aspiring Data Analyst from Kerala, India. I specialize in converting raw, complex data into meaningful insights that empower smarter business decisions.</p>
+      <p>With a strong foundation in Python, SQL, Excel, and Power BI, I approach every dataset with analytical curiosity and a results-oriented mindset.</p>
+      <p>I thrive at the intersection of data and storytelling — transforming numbers into narratives that drive measurable impact.</p>
+      <table class="info-table">
+        <tr><td>Name</td><td>Adharsh KV</td></tr>
+        <tr><td>Location</td><td>Kochi, Kerala</td></tr>
+        <tr><td>Role</td><td>Data Analyst</td></tr>
+        <tr><td>Email</td><td>adharshkv9544@email.com</td></tr>
+        <tr><td>Status</td><td style="color:var(--cyan)">✦ Open to Work</td></tr>
+      </table>
+    </div>
+    <div class="about-cards">
+      <div class="about-stat-card">
+        <div class="asc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="asc-num">3+</div><div class="asc-lbl">Data Projects Completed</div></div>
+      </div>
+      <div class="about-stat-card">
+        <div class="asc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><div class="asc-num">BCA</div><div class="asc-lbl">Bachelor of Computer Applications Graduate</div></div>
+      </div>
+      <div class="about-stat-card">
+        <div class="asc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div><div class="asc-num">5+</div><div class="asc-lbl">Technical Skills Mastered</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="reveal">
+    <div class="section-label">What I Know</div>
+    <div class="section-title">My <span>Skills</span></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="skill-card-name">Languages</div>
+      </div>
+      <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div class="skill-card-name">Analytics Tools</div>
+      </div>
+      <div class="tags"><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">Tableau</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <div class="skill-card-name">Python Libraries</div>
+      </div>
+      <div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <div class="skill-card-name">Databases</div>
+      </div>
+      <div class="tags"><span class="tag">MySQL</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div class="skill-card-name">ML & Statistics</div>
+      </div>
+      <div class="tags"><span class="tag">Regression</span><span class="tag">EDA</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg></div>
+        <div class="skill-card-name">Other Tools</div>
+      </div>
+      <div class="tags"></span><span class="tag">VS Code</span></div>
+    </div>
+  </div>
+  <div class="skill-bars reveal">
+    <div class="bar-item">
+      <div class="bar-head"><span class="bar-name">Python</span><span class="bar-pct">85%</span></div>
+      <div class="bar-track"><div class="bar-fill" data-w="85"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head"><span class="bar-name">SQL</span><span class="bar-pct">90%</span></div>
+      <div class="bar-track"><div class="bar-fill" data-w="90"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head"><span class="bar-name">Power BI</span><span class="bar-pct">80%</span></div>
+      <div class="bar-track"><div class="bar-fill" data-w="90"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head"><span class="bar-name">Excel</span><span class="bar-pct">88%</span></div>
+      <div class="bar-track"><div class="bar-fill" data-w="89"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head"><span class="bar-name">Data Visualization</span><span class="bar-pct">82%</span></div>
+      <div class="bar-track"><div class="bar-fill" data-w="89"></div></div>
+    </div>
+    
+  </div>
+</section>
+
+<section id="projects">
+  <div class="reveal">
+    <div class="section-label">What I've Built</div>
+    <div class="section-title">My <span>Projects</span></div>
+  </div>
+  <div class="projects-grid reveal">
+    <div class="proj-card">
+      <div class="proj-num">01 — POWER BI</div>
+      <h3 class="proj-title">Sales Performance Dashboard</h3>
+      <p class="proj-desc">Interactive dashboard analyzing regional sales with KPIs, trend charts, and drill-through reports.</p>
+      <div class="proj-tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Excel</span></div>
+      <a href="#" class="proj-link">View Project →</a>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">06 — TABLEAU</div>
+      <h3 class="proj-title">HR Analytics Dashboard</h3>
+      <p class="proj-desc">Tableau dashboard visualizing employee attrition, satisfaction scores, and department performance.</p>
+      <div class="proj-tags"><span class="tag">Tableau</span><span class="tag">SQL</span><span class="tag">HR Analytics</span></div>
+      <a href="#" class="proj-link">View Project →</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Get In Touch</div>
+    <div class="section-title">Contact <span>Me</span></div>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-intro">
+      <h3>Let's work together on your next data project</h3>
+      <p>Whether you have a project in mind or just want to say hello — my inbox is always open.</p>
+      <div class="contact-rows">
+        <a href="mailto:adharshkv@email.com" class="contact-row">
+          <div class="cr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><span class="cr-label">Email</span><span class="cr-val">adharshkv9544@email.com</span></div>
+        </a>
+        <a href="tel:+91XXXXXXXXXX" class="contact-row">
+          <div class="cr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.64 3.45 2 2 0 0 1 3.61 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6 6l.9-.9a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg></div>
+          <div><span class="cr-label">Phone</span><span class="cr-val">+91 8137079387</span></div>
+        </a>
+        <div class="contact-row">
+          <div class="cr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><span class="cr-label">Location</span><span class="cr-val">Kochi, Kerala</span></div>
+        </div>
+      </div>
+      <div class="contact-social-title">Find me on</div>
+      <div class="contact-socials">
+        <a href="https://linkedin.com/in/adharshkv" class="social-icon" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/adharshkv" class="social-icon" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a href="https://instagram.com/adharshkv" class="social-icon" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px">
+        <h4 style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;color:var(--text);margin-bottom:20px">Send a Message</h4>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div>
+            <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px">Your Name</label>
+            <input type="text" placeholder="Name" style="width:100%;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s" onfocus="this.style.borderColor='var(--cyan)'" onblur="this.style.borderColor='var(--border)'">
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px">Email Address</label>
+            <input type="email" placeholder="Name@gmail.com" style="width:100%;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s" onfocus="this.style.borderColor='var(--cyan)'" onblur="this.style.borderColor='var(--border)'">
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px">Message</label>
+            <textarea placeholder="I'd like to discuss a project..." rows="5" style="width:100%;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:14px;font-family:inherit;outline:none;resize:vertical;transition:border-color 0.2s" onfocus="this.style.borderColor='var(--cyan)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+          </div>
+          <button onclick="handleSend(this)" style="width:100%;background:var(--cyan);color:#080f1e;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity 0.2s">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Adharsh KV</span> · Designed & built with passion for data</p>
+</footer>
+
+<script>
+const words = ["Data Analyst","Power BI Expert","SQL Specialist","Data Storyteller","Data Visualization"];
+let wi=0, ci=0, del=false;
+function type(){
+  const w=words[wi], el=document.getElementById('typed');
+  if(!del){ el.textContent=w.slice(0,++ci); if(ci===w.length){del=true;setTimeout(type,1600);return;} }
+  else{ el.textContent=w.slice(0,--ci); if(ci===0){del=false;wi=(wi+1)%words.length;} }
+  setTimeout(type, del?55:90);
+}
+type();
+
+function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu(){ document.getElementById('mobileMenu').classList.remove('open'); }
+
+const reveals = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+});
+
+reveals.forEach((el) => observer.observe(el));
+
+const bars = document.querySelectorAll('.bar-fill');
+const barObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.style.width=e.target.dataset.w+'%'; barObs.unobserve(e.target); }
+  });
+},{threshold:0.3});
+bars.forEach(b=>barObs.observe(b));
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{ if(window.scrollY>=s.offsetTop-120) cur=s.id; });
+  navLinks.forEach(a=>{ a.classList.toggle('active', a.getAttribute('href')==='#'+cur); });
+});
+
+function handleSend(btn){
+  btn.textContent='✓ Message Sent!';
+  btn.style.opacity='0.7';
+  setTimeout(()=>{ btn.textContent='Send Message'; btn.style.opacity='1'; }, 2500);
+}
+</script>
+</body>
+</html>
